@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KING CAFE - ORDER TERMINAL</title>
+    <style>
+        :root { --gold: #d4af37; --black: #050505; --dark-card: #121212; }
+        body { background-color: var(--black); color: white; font-family: 'Segoe UI', sans-serif; margin: 0; padding-bottom: 80px; }
+        
+        header { background: #000; padding: 15px; display: flex; align-items: center; border-bottom: 1px solid #222; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+        .avatar { width: 40px; height: 40px; background: linear-gradient(45deg, #d4af37, #f2d06b); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: black; font-weight: bold; margin-right: 10px; }
+        
+        #content { padding: 15px; }
+        .order-card { background: var(--dark-card); border: 1px solid #333; border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+        .btn-gold { background: var(--gold); color: black; border: none; padding: 10px; border-radius: 8px; font-weight: bold; width: 100%; cursor: pointer; margin-top: 10px; }
+        .input-box { width: 100%; background: #111; border: 1px solid #444; color: white; padding: 12px; margin-bottom: 15px; border-radius: 8px; box-sizing: border-box; }
+        
+        .footer-tools { position: fixed; bottom: 0; width: 100%; background: #000; padding: 15px; border-top: 1px solid #222; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="display:flex; align-items:center;">
+        <div class="avatar">K</div>
+        <div><strong>KING CAFE</strong><br><span style="font-size:0.7rem; color:var(--gold);">● Secure Line</span></div>
+    </div>
+</header>
+
+<div id="content">
+    <label>Customer Name:</label>
+    <input type="text" id="custName" class="input-box" placeholder="Apna Naam Likhein...">
+
+    <h2 style="color:var(--gold); font-size:1rem; border-bottom:1px solid #222; padding-bottom:5px;">🍔 MENU</h2>
+
+    <div class="order-card">
+        <div style="display:flex; justify-content:space-between;"><b>Royal Zinger Combo</b> <span>650 PKR</span></div>
+        <button class="btn-gold" onclick="sendDirectWhatsApp('Royal Zinger Combo', 650)">ORDER ON WHATSAPP</button>
+    </div>
+
+    <div class="order-card">
+        <div style="display:flex; justify-content:space-between;"><b>King Pizza (M)</b> <span>950 PKR</span></div>
+        <button class="btn-gold" onclick="sendDirectWhatsApp('King Pizza Medium', 950)">ORDER ON WHATSAPP</button>
+    </div>
+
+    <div class="order-card">
+        <div style="display:flex; justify-content:space-between;"><b>Chocolate Shake</b> <span>350 PKR</span></div>
+        <button class="btn-gold" onclick="sendDirectWhatsApp('Chocolate Shake', 350)">ORDER ON WHATSAPP</button>
+    </div>
+</div>
+
+<div class="footer-tools">
+    <button class="btn-gold" style="background:#25D366; color:white;" onclick="alert('Upar se koi item select karein!')">KING CAFE WHATSAPP: 03165811764</button>
+</div>
+
+<script>
+    const MY_WHATSAPP = "923165811764";
+
+    function sendDirectWhatsApp(item, price) {
+        let name = document.getElementById('custName').value;
+        if(!name) {
+            alert("Pehle apna naam likhein!");
+            return;
+        }
+
+        let message = `👑 *NEW ORDER - KING CAFE* 👑\n\n*Customer:* ${name}\n*Item:* ${item}\n*Price:* ${price} PKR\n\n✅ Please confirm my order!`;
+        
+        // Final Link
+        let url = `https://wa.me/${MY_WHATSAPP}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
